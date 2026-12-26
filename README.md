@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-Projects built for hackathons, coding challenges and tech events, one folder per event.
+Projects I built for hackathons, coding challenges and tech events, one folder per event. Clear Air Window was a team entry.
 
 <p align="center">
   <picture>
@@ -32,3 +32,10 @@ Projects built for hackathons, coding challenges and tech events, one folder per
 | [WinterHack-Amazon](WinterHack-Amazon) | Winter Hacks 2026, WeMakeDevs × AWS Builder Center | Clear Air Window: finds the cleanest cricket ground and the best time to practise. React, Python, AWS serverless |
 | Amazon ML Challenge | Unstop ML Challenge (AMLC26) | Business entity resolution in Python |
 | [SkillCraftTechnology_PromptEngineering_Tasks](SkillCraftTechnology_PromptEngineering_Tasks) | SkillCraft Technology internship | Four prompt engineering tasks, as PDFs |
+
+---
+
+<p align="center">
+  Built by me, <a href="https://github.com/Kavin-JS">Kavin J S</a>, with my teammates where an event was a team entry.<br>
+  <a href="https://kavinjs.me">Portfolio</a> · <a href="https://www.linkedin.com/in/kavinjs/">LinkedIn</a> · <a href="https://leetcode.com/u/kavinjs/">LeetCode</a> · <a href="mailto:kavinjs.dev@gmail.com">Email</a>
+</p>
