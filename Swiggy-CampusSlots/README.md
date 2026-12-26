@@ -34,9 +34,7 @@ Opening `docs/index.html` directly runs an offline simulation.
 - `pending.md` remaining tasks
 
 ## GitHub Pages
-Settings → Pages → Deploy from a branch → `main`, folder `/docs`. Pages runs the front end only; joining students are simulated in the browser. A published site is public, so get Swiggy's approval first.
+Settings → Pages → Deploy from a branch → `main`, folder `/docs`. Pages runs the front end only; joining students are simulated in the browser.
 
 ## Limitations
 Restaurants, prices, fees and joining students are sample data. There is no live Swiggy connection, payment or login. Survey results are not yet collected.
-
-Keep this repository private: the competition requires Swiggy's approval before public sharing.
