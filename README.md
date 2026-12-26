@@ -16,6 +16,14 @@ Projects I built for hackathons, coding challenges and tech events, one folder p
     <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/card-2.svg">
     <img src=".github/readme/light/card-2.svg" alt="AMLC26: Unstop ML challenge. Business entity resolution in Python." width="49%">
   </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/card-3.svg">
+    <img src=".github/readme/light/card-3.svg" alt="CampusSlots: My unsubmitted Swiggy prototype: one shared delivery drop per campus slot." width="49%">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/card-4.svg">
+    <img src=".github/readme/light/card-4.svg" alt="SkillCraft tasks: Four prompt engineering tasks from my internship." width="49%">
+  </picture>
 </p>
 
 <a id="events"></a>
@@ -31,6 +39,7 @@ Projects I built for hackathons, coding challenges and tech events, one folder p
 |---|---|---|
 | [WinterHack-Amazon](WinterHack-Amazon) | Winter Hacks 2026, WeMakeDevs × AWS Builder Center | Clear Air Window: finds the cleanest cricket ground and the best time to practise. React, Python, AWS serverless |
 | Amazon ML Challenge | Unstop ML Challenge (AMLC26) | Business entity resolution in Python |
+| [Swiggy-CampusSlots](Swiggy-CampusSlots) | Swiggy Food for Thought 2.0 (built, not submitted) | Scheduled campus gate drops with a shared delivery fee. Web app prototype with a Node.js backend and tests; Swiggy data is simulated |
 | [SkillCraftTechnology_PromptEngineering_Tasks](SkillCraftTechnology_PromptEngineering_Tasks) | SkillCraft Technology internship | Four prompt engineering tasks, as PDFs |
 
 ---

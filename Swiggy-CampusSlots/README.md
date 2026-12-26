@@ -1,6 +1,6 @@
 # Swiggy CampusSlots
 
-Scheduled campus gate drops with a shared delivery fee. A prototype for Swiggy's Food for Thought 2.0.
+Scheduled campus gate drops with a shared delivery fee. I built this prototype for Swiggy's Food for Thought 2.0 and did not submit it.
 
 ## The idea
 **Problem (hypothesis, still to be validated):** small late-night orders feel expensive for students, and several riders reach the same campus gate separately.
@@ -31,7 +31,6 @@ Opening `docs/index.html` directly runs an offline simulation.
 - `deck/` business case
 - `video/` demo and recording script
 - `research/` survey form script and results instructions
-- `pending.md` remaining tasks
 
 ## GitHub Pages
 Settings → Pages → Deploy from a branch → `main`, folder `/docs`. Pages runs the front end only; joining students are simulated in the browser.
