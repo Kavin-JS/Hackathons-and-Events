@@ -45,6 +45,6 @@ Projects I built for hackathons, coding challenges and tech events, one folder p
 ---
 
 <p align="center">
-  Built by me, <a href="https://github.com/Kavin-JS">Kavin J S</a>, with my teammates where an event was a team entry.<br>
+  Fuelled by deadlines and <a href="https://github.com/Kavin-JS">Kavin J S</a>, with my teammates where an event was a team entry.<br>
   <a href="https://kavinjs.me">Portfolio</a> · <a href="https://www.linkedin.com/in/kavinjs/">LinkedIn</a> · <a href="https://leetcode.com/u/kavinjs/">LeetCode</a> · <a href="mailto:kavinjs.dev@gmail.com">Email</a>
 </p>
