@@ -45,7 +45,7 @@ Projects I built for hackathons, coding challenges and tech events, one folder p
 | Folder | Event | What it is |
 |---|---|---|
 | [WinterHack-Amazon](WinterHack-Amazon) | Winter Hacks 2026, WeMakeDevs × AWS Builder Center | Clear Air Window: finds the cleanest cricket ground and the best time to practise. React, Python, AWS serverless |
-| Amazon ML Challenge | Unstop ML Challenge (AMLC26) | Business entity resolution in Python |
+| [Amazon ML Challenge](Amazon%20ML%20Challenge) | Unstop ML Challenge (AMLC26) | Business entity resolution in Python |
 | [Swiggy-CampusSlots](Swiggy-CampusSlots) | Swiggy Food for Thought 2.0 (built, not submitted) | Scheduled campus gate drops with a shared delivery fee. Web app prototype with a Node.js backend and tests; Swiggy data is simulated |
 | [SkillCraftTechnology_PromptEngineering_Tasks](SkillCraftTechnology_PromptEngineering_Tasks) | SkillCraft Technology internship | Four prompt engineering tasks, as PDFs |
 
