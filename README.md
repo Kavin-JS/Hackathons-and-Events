@@ -26,6 +26,13 @@ Projects I built for hackathons, coding challenges and tech events, one folder p
   </picture>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/clear-air-window.png" alt="Clear Air Window briefing" width="70%">
+  <img src="docs/screenshots/campusslots.png" alt="CampusSlots menu for the 9:30 pm drop" width="24%">
+</p>
+
+<p align="center"><sub>Clear Air Window and CampusSlots, both on sample data.</sub></p>
+
 <a id="events"></a>
 
 <p align="center">
