@@ -320,8 +320,8 @@ export default function MapView({
             <rect x="0" y="0" width={WIDTH} height={HEIGHT} />
           </clipPath>
           <radialGradient id="map-vignette" cx="50%" cy="50%" r="70%">
-            <stop offset="0%" stopColor="#16213a" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="#0a0f1a" stopOpacity="0.65" />
+            <stop offset="0%" stopColor="var(--panel)" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="var(--panel-3)" stopOpacity="0.65" />
           </radialGradient>
         </defs>
 
@@ -401,7 +401,7 @@ export default function MapView({
           </g>
         )}
         <g className="map-compass" transform={`translate(${WIDTH - 28}, 48)`} pointerEvents="none">
-          <circle cx="0" cy="0" r="11" fill="rgba(13, 20, 34, 0.9)" stroke="var(--line-2)" strokeWidth="1" />
+          <circle cx="0" cy="0" r="11" fill="var(--panel)" stroke="var(--line-2)" strokeWidth="1" />
           <path d="M0 -6.5L3 2 0 0.4 -3 2z" fill="var(--lime)" />
           <text x="0" y="9" textAnchor="middle" className="map-compass-n">
             N

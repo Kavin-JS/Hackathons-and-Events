@@ -71,8 +71,8 @@ export default function AirClock({ aqi, windowStart, windowEnd }: AirClockProps)
       <defs>
         <radialGradient id={`dial-bg-${uid}`} cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor={toneColor} stopOpacity={aqiKnown ? '0.14' : '0.04'} />
-          <stop offset="68%" stopColor="#111a2b" stopOpacity="0.6" />
-          <stop offset="100%" stopColor="#0a0f1a" stopOpacity="0" />
+          <stop offset="68%" stopColor="var(--panel-2)" stopOpacity="0.6" />
+          <stop offset="100%" stopColor="var(--panel)" stopOpacity="0" />
         </radialGradient>
         <filter id={`arc-glow-${uid}`} x="-25%" y="-25%" width="150%" height="150%">
           <feGaussianBlur stdDeviation="3.2" result="blur" />

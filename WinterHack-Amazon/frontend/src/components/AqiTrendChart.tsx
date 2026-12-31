@@ -32,7 +32,7 @@ interface Series {
 const WIDTH = 660;
 const HEIGHT = 320;
 const MARGIN = { top: 24, right: 24, bottom: 38, left: 48 };
-const LINE_COLORS = ['#5b9bff', '#34d399', '#f5b14a', '#c4b5fd', '#22d3ee', '#f472b6', '#a3e635'];
+const LINE_COLORS = ['#1d5fa8', '#0b7249', '#b45309', '#6d28d9', '#0e7490', '#be185d', '#4d7c0f'];
 
 const METRIC_META: Record<
   ChartMetric,
@@ -348,12 +348,12 @@ export default function AqiTrendChart({
         >
           <defs>
             <linearGradient id={`chart-safe-${uid}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#34d399" stopOpacity="0.14" />
-              <stop offset="100%" stopColor="#34d399" stopOpacity="0.02" />
+              <stop offset="0%" stopColor="var(--good)" stopOpacity="0.14" />
+              <stop offset="100%" stopColor="var(--good)" stopOpacity="0.02" />
             </linearGradient>
             <linearGradient id={`chart-area-${uid}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#5b9bff" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="#5b9bff" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--flesh)" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="var(--flesh)" stopOpacity="0" />
             </linearGradient>
           </defs>
 
@@ -496,7 +496,7 @@ export default function AqiTrendChart({
                 y={MARGIN.top}
                 width="20"
                 height={innerH}
-                fill="rgba(91, 155, 255, 0.08)"
+                fill="var(--lime-soft)"
               />
               <line
                 x1={hoverX}

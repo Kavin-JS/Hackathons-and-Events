@@ -86,10 +86,10 @@ The five engine steps and the full evidence for the selected ground: confidence 
 
 ### 🍉 The Look
 
-The UI is a **watermelon scoreboard**. Dark rind-green night background. Flesh-red accents. Seed-brown ink. Pale pith text. Two rind greens for data.
+The UI is a **match-day sheet**: chalk paper and outfield green, with the call shown on a manual cricket scoreboard. Ball red and sightscreen yellow are the accents.
 
-- **Type:** Unbounded (display), Space Mono (labels), Instrument Sans (body)
-- **Effects:** film grain, rind-to-flesh strip, soft glows, shine sweep on hover
+- **Type:** Big Shoulders Display (display), IBM Plex Mono (labels), Public Sans (body)
+- **Effects:** ruled scorebook boxes, mown-stripe background, scoreboard tiles
 - **Motion:** count-up numbers, staggered cards, chart line draw, scroll progress. All motion stops for reduced motion.
 - **Access:** keyboard controls, visible focus rings, labelled charts and map, semantic headings
 
@@ -105,7 +105,7 @@ The UI is a **watermelon scoreboard**. Dark rind-green night background. Flesh-r
 | Vite | OpenAQ v3 client | Amazon API Gateway |
 | Hand-drawn SVG charts | Unit tests with stubs | Amazon DynamoDB |
 | Five hash-routed views | Recommendation adapter | Amazon EventBridge |
-| Watermelon theme | Staleness + dedupe checks | AWS SAM + CloudFormation |
+| Scoreboard theme | Staleness + dedupe checks | AWS SAM + CloudFormation |
 
 </div>
 
@@ -144,7 +144,7 @@ clear-air-window/
 │   ├── .env.example
 │   └── src/
 │       ├── App.tsx                 # views, hash routing, palette, shortcuts
-│       ├── styles.css              # watermelon theme and motion
+│       ├── styles.css              # match-day theme and motion
 │       ├── api/                    # live client, mock adapter, errors
 │       ├── lib/                    # AQI helpers, formatting, views
 │       ├── data/mock/              # sample stations, grounds, readings
@@ -317,7 +317,7 @@ All responses are JSON with CORS headers. Readings keep their original timestamp
 <tr>
 <td><b>Member 3</b></td>
 <td>Frontend &amp; Design</td>
-<td>Five views, watermelon theme, air clock, map, charts, accessibility</td>
+<td>Five views, scoreboard theme, air clock, map, charts, accessibility</td>
 </tr>
 </table>
 
