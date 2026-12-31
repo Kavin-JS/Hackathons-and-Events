@@ -1,23 +1,42 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Swiggy CampusSlots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <style>
+/* Gate pass: each drop slot is a tear-off ticket to the campus gate */
+:root{--paper:#fff7ec;--ink:#1f1535;--soft:#5d5470;--zest:#ff7a1a;--zest-ink:#a83c00;--line:#1f153526}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{font-family:system-ui,sans-serif;margin:0;background:#f4f4f5;color:#1c1c1e}
-main{max-width:440px;margin:auto;min-height:100vh;background:#fff;padding-bottom:24px}
-header{background:linear-gradient(135deg,#fc8019,#e4570f);color:#fff;padding:20px;border-radius:0 0 22px 22px}
-h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.9;font-size:14px}
-section{padding:0 16px}h2{font-size:17px;margin:22px 0 10px}
-button{font:inherit;cursor:pointer;border:1px solid #fc8019;background:#fff;color:#d35400;border-radius:10px;padding:7px 14px;font-weight:600}
-button.solid{background:#fc8019;color:#fff}button:disabled{opacity:.45;cursor:default}
-.card{display:block;width:100%;text-align:left;border:1px solid #e5e5e7;border-radius:14px;padding:14px;margin:10px 0;color:#1c1c1e;box-shadow:0 2px 8px #0000000a}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;background:var(--ink);color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:440px;margin:auto;min-height:100vh;background:var(--paper);padding-bottom:24px}
+header{background:var(--zest);padding:28px 20px 22px;border-bottom:3px dashed var(--ink)}
+h1{margin:0;font-size:46px;line-height:.88;font-weight:800;font-stretch:75%;text-transform:uppercase}
+header p{margin:12px 0 0;font-size:15px;font-weight:500}
+section{padding:0 16px}h2{font-size:22px;font-weight:800;font-stretch:75%;text-transform:uppercase;margin:26px 0 8px}
+button{font:inherit;cursor:pointer;min-height:44px;min-width:44px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:7px 16px;font-weight:700}
+button.solid{background:var(--ink);color:#fff}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--zest-ink);outline-offset:3px}
+.card{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:14px 0;padding:16px 26px;border-radius:14px;text-align:left;font-size:40px;font-weight:800;font-stretch:75%;text-transform:uppercase;box-shadow:5px 5px 0 var(--ink);
+ background:radial-gradient(circle at 0 50%,var(--paper) 11px,var(--ink) 12px 13px,#0000 14px),radial-gradient(circle at 100% 50%,var(--paper) 11px,var(--ink) 12px 13px,#0000 14px),#fff;background-origin:border-box;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.card small{font-size:14px;font-stretch:100%;text-transform:none;text-align:right;border-left:2px dashed var(--line);padding-left:14px;min-width:42%}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0}
-small{color:#6b6b70;display:block;font-weight:400}
-#fee{position:sticky;top:0;background:#fff4ea;padding:12px 16px;margin:0 -16px;z-index:2}
-.bar{height:8px;background:#fbd9bd;border-radius:8px;margin-top:8px}.bar i{display:block;height:100%;background:#fc8019;border-radius:8px;transition:width .4s}
-.ask{display:flex;gap:8px;margin-top:14px}input{flex:1;min-width:0;font:inherit;padding:9px 12px;border:1px solid #ccc;border-radius:10px}
-#answer button{margin:8px 6px 0 0;font-size:13px}
-#checkout{position:sticky;bottom:0;background:#fff;border-top:1px solid #e5e5e7;padding:10px 16px;box-shadow:0 -4px 14px #0000000f}
+small{color:var(--soft);display:block;font-weight:500}
+#menu .row{border-bottom:1px dashed var(--line);font-weight:600}#menu .row>span{white-space:nowrap}
+#fee{position:sticky;top:0;background:var(--ink);color:#fff;padding:14px 16px;margin:0 -16px;z-index:2}
+#fee small{color:#d8d0ea}#fee b{font-size:21px;font-weight:800;font-stretch:80%}
+#fee button{background:none;border-color:#fff;color:#fff}#fee button:focus-visible{outline-color:var(--zest)}
+.bar{height:10px;margin-top:10px;background:#ffffff2e}.bar i{display:block;height:100%;background:var(--zest);transition:width .4s}
+.bar{-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/6 - 4px),#0000 0 calc(100%/6));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/6 - 4px),#0000 0 calc(100%/6))}
+.ask{display:flex;gap:8px;margin-top:16px}input{flex:1;min-width:0;min-height:44px;font:inherit;background:#fff;color:var(--ink);padding:9px 16px;border:2px solid var(--ink);border-radius:999px}
+#answer button{margin:8px 6px 0 0;font-size:14px}
+#checkout{position:sticky;bottom:0;background:#fff;border-top:3px dashed var(--ink);padding:10px 16px}
+#checkout .row>b{font-size:18px}#error{color:#a5101c;font-weight:600;margin:0}
 #cart{max-height:30vh;overflow:auto}
-#steps{list-style:none;padding:0}#steps li{padding:12px;margin:8px 0;border-radius:12px;background:#f4f4f5;color:#8a8a8e}#steps li.done{background:#e7f6ec;color:#176b35;font-weight:600}
+#oid{font-weight:700;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px;box-shadow:5px 5px 0 var(--ink)}
+#steps{list-style:none;padding:0;margin:24px 0}
+#steps li{position:relative;padding:0 0 26px 38px;color:var(--soft);font-weight:600}
+#steps li::before{content:'';position:absolute;left:0;top:1px;width:14px;height:14px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);z-index:1}
+#steps li:not(:last-child)::after{content:'';position:absolute;left:9px;top:20px;bottom:-1px;border-left:2px dashed var(--ink)}
+#steps li.done{color:var(--ink);font-weight:800}#steps li.done::before{background:var(--zest)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main>
 <header><h1>Swiggy CampusSlots</h1><p>Order in a slot. Share the delivery fee. Collect at the gate.</p></header>
 <section id="home"><h2>Choose your drop slot</h2>
@@ -30,4 +49,4 @@ small{color:#6b6b70;display:block;font-weight:400}
 <div id="menu"></div>
 <div id="checkout" style="margin:0 -16px"><div id="cart"></div><p id="error" role="alert"></p><div class="row"><b id="total"></b><button class="solid" id="pay">Confirm order</button></div></div></section>
 <section id="track" hidden><h2>Your order</h2><p id="oid"></p><ol id="steps"></ol><button class="solid" id="again">Start a new order</button></section>
-<footer style="text-align:center;font-size:11px;color:#8a8a8e;padding:28px 16px 8px">Student concept, not an official Swiggy service. Demo data; no real orders or payments.</footer></main><script src="swiggyMock.js"></script><script src="logic.js"></script><script src="main.js"></script></body></html>
+<footer style="text-align:center;font-size:12px;color:#5d5470;padding:28px 16px 8px">Student concept, not an official Swiggy service. Demo data; no real orders or payments.</footer></main><script src="swiggyMock.js"></script><script src="logic.js"></script><script src="main.js"></script></body></html>
