@@ -47,13 +47,16 @@ h1{font-size:8vw;color:var(--lime);line-height:1}
 .sheets a{display:flex;flex-direction:column;justify-content:space-between;gap:24px;height:100%;min-height:340px;background:var(--cream);color:var(--ink);padding:24px;text-decoration:none;clip-path:polygon(0 0,calc(100% - 44px) 0,100% 44px,100% 100%,0 100%)}
 .sheets a:hover{background:var(--lime)}.sheets b{font:400 96px/1 "Dela Gothic One",sans-serif}.sheets span{font-weight:700;font-size:23px}
 .sheets a:focus-visible{outline-offset:-8px}
-.quote{font:400 clamp(26px,3.6vw,52px)/1.3 "Dela Gothic One",Impact,sans-serif;min-height:4em;margin-top:28px;color:var(--lime);max-width:28ch}
-.run{background:var(--ink)}pre{background:#0b0730;padding:30px;border-radius:14px;font-size:clamp(17px,1.9vw,22px);line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.pair{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:22px;margin-top:20px}.pair div{border:4px solid var(--cream);border-radius:14px;padding:clamp(20px,2.6vw,36px)}.pair div+div{background:var(--lime);border-color:var(--lime);color:var(--ink)}.pair p{font:400 clamp(22px,2.3vw,33px)/1.3 "Dela Gothic One",Impact,sans-serif;margin-top:14px}
+.cmds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.cmds pre{margin:14px 0}
+.run{background:var(--ink)}pre{background:#0b0730;padding:30px;border-radius:14px;font-size:18px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
 footer{background:var(--lime);color:var(--ink);padding:70px 0}footer p{font:400 clamp(40px,7vw,96px)/1.1 "Dela Gothic One",sans-serif;margin-bottom:24px}footer .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--cream)}
 @media(max-width:900px){.split,.cols{grid-template-columns:minmax(0,1fr)}.phone{max-width:340px;margin:auto}.sheets{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe{grid-template-columns:minmax(0,1fr)}.pipe li+li::before{left:40px;top:-26px;width:6px;height:26px}
 h1{font-size:10.4vw}.rail{grid-template-columns:repeat(2,minmax(0,1fr));min-height:0}.strap{height:calc(var(--l)*.6)}.card{min-height:200px;padding:16px 10px}.card b{font-size:clamp(15px,4.4vw,34px)}.card span{font-size:17px}
 .recs li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:500px){header{padding-inline:16px}.sheets{grid-template-columns:minmax(0,1fr)}.sheets a{min-height:220px}}
+@media(min-width:901px){.card{max-width:none;min-height:clamp(240px,34svh,400px);padding:24px 20px 26px}.card b{font-size:clamp(17px,2.15vw,38px)}.card span{font-size:clamp(20px,1.6vw,26px);line-height:1.35}}
+@media(max-width:900px){.pair,.cmds{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <header id="top">
@@ -78,8 +81,8 @@ h1{font-size:10.4vw}.rail{grid-template-columns:repeat(2,minmax(0,1fr));min-heig
 <p style="margin-bottom:20px">The delivery fee falls as more people join a slot. A Node.js backend with no dependencies keeps shared slots and demo orders. The hosted copy has no backend, so other students joining are simulated in your browser.</p>
 <h3>Not real yet</h3><p>Restaurants, prices, fees and joining students are sample data. No Swiggy connection, payment or login. The problem itself is still a hypothesis: survey results are not collected. This is a student concept, not a Swiggy service.</p></div>
 <img class="phone" src="shots/campusslots.png" width="780" height="1688" loading="lazy" alt="The CampusSlots demo on a phone, showing the menu for a 9:30 pm slot"></div></section>
-<section class="entity" id="entity"><div class="wrap"><h2>AMLC26 entity resolution</h2>
-<p class="lead">Unstop ML Challenge: find records in three noisy business directories that describe the same company. Clean, block, then score pairs with a gradient-boosted classifier. The metric is macro F0.5.</p>
+<section class="entity" id="entity"><div class="wrap"><h2>Entity resolution</h2>
+<p class="lead">AMLC26, the Unstop ML Challenge: find records in three noisy business directories that describe the same company. Clean, block, then score pairs with a gradient-boosted classifier. The metric is macro F0.5.</p>
 <div class="row" id="stages"><button class="btn" data-s="0" aria-pressed="true">Raw records</button><button class="btn" data-s="1" aria-pressed="false">Clean</button><button class="btn" data-s="2" aria-pressed="false">Block</button><button class="btn" data-s="3" aria-pressed="false">Score</button></div>
 <ul class="recs" id="recs" aria-live="polite"><li><small>Directory A</small><b>Kaveri Traders Pvt. Ltd.</b><em></em></li><li><small>Directory B</small><b>KAVERI TRADERS (P) LIMITED</b><em></em></li><li><small>Directory C</small><b>Kaveri  Textiles</b><em></em></li><li><small>Directory C</small><b>Blue Hill Bakery</b><em></em></li></ul>
 <p style="margin-bottom:24px">This is an illustration with made-up records and hand-set results, not model output. The competition data is not included, so there is no demo and I list no score.</p>
@@ -87,22 +90,14 @@ h1{font-size:10.4vw}.rail{grid-template-columns:repeat(2,minmax(0,1fr));min-heig
 <section class="prompts" id="prompts"><div class="wrap"><h2>Prompt engineering</h2>
 <p class="lead">Four prompt engineering tasks from my internship, as PDFs: better prompts, creativity, task automation and a simulated assistant.</p>
 <ul class="sheets"><li><a href="https://github.com/Kavin-JS/Hackathons-and-Events/blob/main/SkillCraftTechnology_PromptEngineering_Tasks/SCT_PE_01.pdf"><b>1</b><span>Writing Better Prompts</span></a></li><li><a href="https://github.com/Kavin-JS/Hackathons-and-Events/blob/main/SkillCraftTechnology_PromptEngineering_Tasks/SCT_PE_02.pdf"><b>2</b><span>Prompting for Creativity</span></a></li><li><a href="https://github.com/Kavin-JS/Hackathons-and-Events/blob/main/SkillCraftTechnology_PromptEngineering_Tasks/SCT_PE_03.pdf"><b>3</b><span>Prompting for Task Automation</span></a></li><li><a href="https://github.com/Kavin-JS/Hackathons-and-Events/blob/main/SkillCraftTechnology_PromptEngineering_Tasks/SCT_PE_04.pdf"><b>4</b><span>Simulating an Assistant (Job Interview Preparation Assistant)</span></a></li></ul>
-<h3>Sample 1, before and after</h3><div class="row"><button class="btn" id="b0" aria-pressed="true">Vague prompt</button><button class="btn" id="b1" aria-pressed="false">Improved prompt</button></div>
-<p class="quote" id="quote" aria-live="polite">Explain artificial intelligence.</p>
+<h3>Sample 1, before and after</h3><div class="pair"><div><b>Vague prompt</b><p>Explain artificial intelligence.</p></div><div><b>Improved prompt</b><p>Explain artificial intelligence in 5 simple bullet points for a first-year engineering student. Include one real-life example and avoid overly technical terms.</p></div></div>
 <p style="margin-top:28px"><a class="btn" href="https://github.com/Kavin-JS/Hackathons-and-Events/tree/main/SkillCraftTechnology_PromptEngineering_Tasks">Open the folder</a></p></div></section>
-<section class="run"><div class="wrap"><h2>Run it</h2><pre># Clear Air Window
-cd WinterHack-Amazon/frontend
+<section class="run"><div class="wrap"><h2>Run it</h2><div class="cmds"><div><h3>Clear Air Window</h3><pre>cd WinterHack-Amazon/frontend
 npm install
-npm run dev
-
-# CampusSlots
-cd Swiggy-CampusSlots
-node server.js   # http://localhost:3000
-node test.js
-
-# Entity resolution (Linux with systemd, dataset needed)
-cd "Amazon ML Challenge"
-bash run_cachyos.sh</pre></div></section>
+npm run dev</pre></div><div><h3>CampusSlots</h3><pre>cd Swiggy-CampusSlots
+node server.js
+node test.js</pre><p>Opens on localhost:3000.</p></div><div><h3>Entity resolution</h3><pre>cd "Amazon ML Challenge"
+bash run_cachyos.sh</pre><p>Needs Linux with systemd, and the dataset.</p></div></div></div></section>
 </main>
 <footer><div class="wrap"><p>Kavin J S</p><div class="row"><a class="btn" href="https://github.com/Kavin-JS/Hackathons-and-Events">Source on GitHub</a><a class="btn" href="https://kavinjs.me">Portfolio</a><a class="btn" href="#top">Back to top</a></div></div></footer>
 <script>
@@ -113,9 +108,6 @@ const raw=['Kaveri Traders Pvt. Ltd.','KAVERI TRADERS (P) LIMITED','Kaveri  Text
 const tags=[['','','',''],['lower case, one form','lower case, one form','spaces tidied','lower case'],['block "kaveri"','block "kaveri"','block "kaveri"','its own block'],['same company','same company','different company','no pair to score']],look=[['','','',''],['','','',''],['a','a','a',''],['a','a','z','']];
 $('stages').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=+b.dataset.s;for(const x of $('stages').children)x.setAttribute('aria-pressed',x==b);
  [...$('recs').children].forEach((li,i)=>{li.className=look[s][i];li.querySelector('b').textContent=s?clean[i]:raw[i];li.querySelector('em').textContent=tags[s][i]})};
-
-const q=['Explain artificial intelligence.','Explain artificial intelligence in 5 simple bullet points for a first-year engineering student. Include one real-life example and avoid overly technical terms.'];
-[0,1].forEach(i=>$('b'+i).onclick=()=>{$('quote').textContent=q[i];$('b0').setAttribute('aria-pressed',i==0);$('b1').setAttribute('aria-pressed',i==1)});
 
 // pendulum badges
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
