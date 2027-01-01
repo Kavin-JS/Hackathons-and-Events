@@ -1,70 +1,96 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hackathons and events · Kavin J S</title><meta name="description" content="Projects I built against a clock: Clear Air Window, business entity resolution, CampusSlots and prompt engineering tasks.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Six+Caps&family=Bevan&family=Archivo+Narrow:wght@400;500;600&display=swap">
-<style>/* Hallmark · shape: Bill · genre: editorial · theme: Broadside (by request) · redesign: full
- * hero: Marquee · nav: running head · footer: colophon band · imagery: the repo’s screenshots and the stopwatch · signature: the headline set in three fitted lines · broadside: bill
- * axes: light/display-condensed/warm · posture: committed · contrast: pass · fold: pass · copy: verbatim · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, the stopwatch is drawn, kept because it is the page’s own picture */
-@import url("./tokens.css");
-@import url("./base.css");
-html{scroll-behavior:smooth}
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);padding-block:var(--space-xs)}
-.top a{display:inline-flex;align-items:center;min-height:44px}
-.btns{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-lg)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--space-lg);border:1px solid currentColor;border-radius:var(--radius-card);background:transparent;color:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color var(--dur-micro) var(--ease-out),transform var(--dur-micro) var(--ease-out)}
-.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.sec{padding-block:var(--section-gap-s)}
-.sec h2{margin-bottom:var(--space-xl)}
-.rows{list-style:none;margin:0;padding:0}
-.hero{display:grid;gap:var(--space-2xl);align-items:center;min-height:calc(100svh - 5rem);padding-block:var(--space-2xl)}
-pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-
-.top{border-bottom:1px solid var(--color-ink);font-weight:600;padding-block:var(--space-md)}
-.hero{grid-template-columns:minmax(0,24rem) minmax(0,30rem);justify-content:center;gap:var(--space-3xl);padding-block:var(--space-md)}
-.bill{container-type:inline-size;min-width:0}
-h1{font-family:var(--font-display);text-transform:uppercase;line-height:1;max-width:none}
-h1 span{display:block;white-space:nowrap;font-size:48cqi}h1 span+span{font-size:37cqi}h1 span+span+span{font-size:38cqi;color:var(--color-accent)}
-h2{font-family:var(--font-display-2);text-transform:uppercase;line-height:1;letter-spacing:0}
-.watch{width:100%;max-height:64vh;color:var(--color-ink);--hi:var(--color-accent)}
-.spin{transform-origin:center;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.lead{max-width:46ch;font-weight:600}
-.act{border-top:var(--rule-bar) solid var(--color-ink);padding-top:var(--space-sm);margin-top:var(--space-sm)}
-.act .btns{margin-top:var(--space-sm)}
-.btn{border:3px solid var(--color-ink);font-weight:600}
-a:hover{color:var(--color-accent)}
-.btn:hover{background:var(--color-paper-3);color:var(--color-ink)}
-.btn--primary{background:var(--color-ink);color:var(--color-paper)}
-.btn--primary:hover{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink)}
-.sec{border-top:var(--rule-bar) solid var(--color-ink);padding-block:var(--space-2xl) var(--space-3xl)}
-.sec h2{font-size:var(--text-display);margin-bottom:var(--space-md)}
-.sec .lead{margin-bottom:var(--space-xl)}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2xl);align-items:start}
-.item{padding-block:var(--space-md);border-top:1px solid var(--color-rule);font-size:var(--text-lg)}
-.item:first-child{border-top-color:var(--color-ink)}
-.item b{display:block;font:400 var(--text-xl)/1.2 var(--font-display-2);text-transform:uppercase;margin-bottom:var(--space-2xs)}
-.item a{display:inline-block;min-height:32px;margin-top:var(--space-2xs)}
-.shots{border:var(--rule-frame) solid var(--color-ink);box-shadow:inset 0 0 0 3px var(--color-paper),inset 0 0 0 4px var(--color-ink);padding:var(--space-sm);justify-self:center;max-width:100%}
-.shots img{width:100%;filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply}
-.band{background:var(--color-paper-2)}
-.two .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-columns)}
-.two .item{border-top:1px solid var(--color-ink)}
-pre{font:400 var(--text-lg)/1.7 var(--font-body);columns:2;column-gap:var(--space-2xl);border-block:var(--rule-bar) solid var(--color-ink);padding-block:var(--space-lg)}
-footer{background:var(--color-ink);color:var(--color-paper);--color-focus:var(--color-paper);padding-block:var(--space-2xl)}
-.by{font:400 var(--text-2xl)/1 var(--font-display-2);text-transform:uppercase}
-footer .btn{border-color:var(--color-paper)}footer .btn:hover{background:var(--color-paper);color:var(--color-ink)}
-@media(max-width:60rem){.hero,.cols,.two .rows{grid-template-columns:minmax(0,1fr)}.hero{min-height:0;gap:var(--space-xl)}.watch{max-height:34vh}pre{columns:1}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin{animation:none}}
-</style>
-</head>
-<body>
-<header><div class="container top"><p>Hackathons, challenges and tech events</p></div>
-<div class="container hero"><div class="bill"><h1><span>Built</span> <span>against</span> <span>a clock</span></h1><div class="act"><p class="lead">One folder per event or task set. Two of these have demos that run right here in your browser, on sample data.</p><div class="btns"><a class="btn btn--primary" href="demo/clear-air/">Try Clear Air Window</a><a class="btn" href="demo/campusslots/">Try CampusSlots</a></div></div></div><svg class="watch" viewBox="0 0 400 400" role="img" aria-label="A stopwatch"><rect x="176" y="8" width="48" height="30" rx="6" fill="currentColor"/><circle cx="200" cy="210" r="170" fill="none" stroke="currentColor" stroke-width="12"/><line x1="200" y1="62" x2="200" y2="84" stroke="currentColor" stroke-width="6" transform="rotate(0 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(6 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(12 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(18 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(24 200 210)" /><line x1="200" y1="62" x2="200" y2="84" stroke="currentColor" stroke-width="6" transform="rotate(30 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(36 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(42 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(48 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(54 200 210)" /><line x1="200" y1="62" x2="200" y2="84" stroke="currentColor" stroke-width="6" transform="rotate(60 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(66 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(72 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(78 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(84 200 210)" /><line x1="200" y1="62" x2="200" y2="84" stroke="currentColor" stroke-width="6" transform="rotate(90 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(96 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(102 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(108 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(114 200 210)" /><line x1="200" y1="62" x2="200" y2="84" stroke="currentColor" stroke-width="6" transform="rotate(120 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(126 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(132 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(138 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(144 200 210)" /><line x1="200" y1="62" x2="200" y2="84" stroke="currentColor" stroke-width="6" transform="rotate(150 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(156 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(162 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(168 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(174 200 210)" /><line x1="200" y1="62" x2="200" y2="84" stroke="currentColor" stroke-width="6" transform="rotate(180 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(186 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(192 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(198 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(204 200 210)" /><line x1="200" y1="62" x2="200" y2="84" stroke="currentColor" stroke-width="6" transform="rotate(210 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(216 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(222 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(228 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(234 200 210)" /><line x1="200" y1="62" x2="200" y2="84" stroke="currentColor" stroke-width="6" transform="rotate(240 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(246 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(252 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(258 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(264 200 210)" /><line x1="200" y1="62" x2="200" y2="84" stroke="currentColor" stroke-width="6" transform="rotate(270 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(276 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(282 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(288 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(294 200 210)" /><line x1="200" y1="62" x2="200" y2="84" stroke="currentColor" stroke-width="6" transform="rotate(300 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(306 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(312 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(318 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(324 200 210)" /><line x1="200" y1="62" x2="200" y2="84" stroke="currentColor" stroke-width="6" transform="rotate(330 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(336 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(342 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(348 200 210)" /><line x1="200" y1="62" x2="200" y2="72" stroke="currentColor" stroke-width="2" transform="rotate(354 200 210)" /><g style="transform-origin:200px 210px" class="spin"><path d="M194 230L200 84L206 230Z" fill="var(--hi)"/></g><circle cx="200" cy="210" r="14" fill="var(--hi)"/></svg></div></header>
+<title>Hackathons and events · Kavin J S</title><meta name="description" content="Projects I built against a clock: Clear Air Window, business entity resolution, CampusSlots and prompt engineering tasks."><link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;700&display=swap">
+<style>
+:root{--violet:#3a1d8f;--lime:#c8f542;--ink:#1d1450;--cream:#fff7e8}
+*{box-sizing:border-box;margin:0;padding:0}html,body{overflow-x:clip}html{scroll-behavior:smooth}
+body{background:var(--violet);color:var(--cream);font:400 21px/1.5 Figtree,system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,.dela{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;line-height:1.05}
+h2{font-size:clamp(42px,7.4vw,112px);margin-bottom:28px;text-wrap:balance}h3{font-size:28px;margin-bottom:8px}
+a{color:inherit}:focus-visible{outline:4px solid #ff5d8f;outline-offset:3px}
+.wrap{max-width:1320px;margin:auto;padding:0 clamp(20px,4vw,48px)}section{padding:clamp(70px,9vw,130px) 0;scroll-margin-top:0}
+.lead{font-size:clamp(24px,2.5vw,34px);line-height:1.35;max-width:36ch;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border:3px solid currentColor;border-radius:8px;background:none;color:inherit;font:700 20px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--lime);border-color:var(--lime);color:var(--ink)}.btn:hover,.btn[aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+header{min-height:100svh;display:flex;flex-direction:column;padding:clamp(24px,3vw,40px) clamp(20px,4vw,56px) 40px}
+h1{font-size:8vw;color:var(--lime);line-height:1}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-top:20px}.top p{max-width:44ch;font-size:clamp(21px,1.8vw,27px)}
+.rail{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.4vw,36px);margin-top:32px;border-top:12px solid var(--cream);align-items:start}
+.badge{display:flex;flex-direction:column;align-items:center;text-decoration:none;transform-origin:50% 0;touch-action:pan-y;cursor:grab;user-select:none}
+.strap{width:34px;height:var(--l);background:var(--bg);border-inline:5px solid #0004}
+.card{width:100%;max-width:300px;min-height:230px;background:var(--bg);color:var(--fg);border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;box-shadow:0 18px 0 #0003;position:relative}
+.card::before{content:"";width:64px;height:14px;border-radius:9px;background:var(--violet);align-self:center}
+.card b{font:400 clamp(20px,2.15vw,34px)/1.15 "Dela Gothic One",Impact,sans-serif}.card span{font-weight:700}
+.hint{font-size:18px;margin-top:20px}
+.clear{background:#0f2a1f}.clear h2{color:#ffd23f}.clear .solid{background:#ffd23f;border-color:#ffd23f}
+.shot{width:100%;border:6px solid #ffd23f;border-radius:14px;margin:40px 0}
+.pipe{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin-bottom:40px}
+.pipe li{background:#ffd23f;color:#0f2a1f;padding:18px;border-radius:10px;font-size:18px;position:relative;line-height:1.35}.pipe b{display:block;font:400 22px/1.2 "Dela Gothic One",sans-serif;margin-bottom:8px;overflow-wrap:anywhere}
+.pipe li+li::before{content:"";position:absolute;left:-26px;top:50%;width:26px;height:6px;background:#ffd23f}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.slots{background:#ff7a1a;color:var(--ink)}.slots h2{font-size:clamp(34px,6vw,88px)}.slots .btn.solid{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start}
+.phone{border:12px solid var(--ink);border-radius:44px;width:100%}
+.fee{background:var(--cream);border-radius:22px;padding:clamp(20px,3vw,36px);margin:36px 0}
+.fee label{font-weight:700;display:block}input[type=range]{width:100%;min-height:52px;accent-color:var(--ink)}
+.fee output{display:block;font:400 clamp(70px,11vw,150px)/1.1 "Dela Gothic One",Impact,sans-serif}
+.people{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin:14px 0}.people i{aspect-ratio:1/1.5;border-radius:50% 50% 8px 8px;background:#1d145022}.people i.on{background:var(--ink)}
+.entity{background:var(--cream);color:var(--ink)}
+.recs{list-style:none;margin:28px 0}.recs li{display:grid;grid-template-columns:150px minmax(0,1fr) 220px;gap:8px 24px;align-items:center;padding:18px 22px;border:3px solid var(--ink);margin-top:-3px;font-size:clamp(22px,2.6vw,36px);transition:background .25s}
+.recs small{font-size:18px}.recs b{overflow-wrap:anywhere}.recs em{font:700 20px Figtree,sans-serif}.recs li.a{background:var(--lime)}.recs li.z{background:#ff5d8f}
+.entity .btn:hover,.entity .btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.prompts h2{color:#ff5d8f}
+.sheets{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:36px 0 48px}
+.sheets a{display:flex;flex-direction:column;justify-content:space-between;gap:24px;height:100%;min-height:340px;background:var(--cream);color:var(--ink);padding:24px;text-decoration:none;clip-path:polygon(0 0,calc(100% - 44px) 0,100% 44px,100% 100%,0 100%)}
+.sheets a:hover{background:var(--lime)}.sheets b{font:400 96px/1 "Dela Gothic One",sans-serif}.sheets span{font-weight:700;font-size:23px}
+.sheets a:focus-visible{outline-offset:-8px}
+.quote{font:400 clamp(26px,3.6vw,52px)/1.3 "Dela Gothic One",Impact,sans-serif;min-height:4em;margin-top:28px;color:var(--lime);max-width:28ch}
+.run{background:var(--ink)}pre{background:#0b0730;padding:30px;border-radius:14px;font-size:clamp(17px,1.9vw,22px);line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{background:var(--lime);color:var(--ink);padding:70px 0}footer p{font:400 clamp(40px,7vw,96px)/1.1 "Dela Gothic One",sans-serif;margin-bottom:24px}footer .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+@media(max-width:900px){.split,.cols{grid-template-columns:minmax(0,1fr)}.phone{max-width:340px;margin:auto}.sheets{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe{grid-template-columns:minmax(0,1fr)}.pipe li+li::before{left:40px;top:-26px;width:6px;height:26px}
+h1{font-size:10.4vw}.rail{grid-template-columns:repeat(2,minmax(0,1fr));min-height:0}.strap{height:calc(var(--l)*.6)}.card{min-height:200px;padding:16px 10px}.card b{font-size:clamp(15px,4.4vw,34px)}.card span{font-size:17px}
+.recs li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:500px){header{padding-inline:16px}.sheets{grid-template-columns:minmax(0,1fr)}.sheets a{min-height:220px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<header id="top">
+<h1>Hackathons and events</h1>
+<div class="top"><p>Hackathons, challenges and tech events. One folder per event or task set. Two of these have demos that run right here in your browser, on sample data.</p><div class="row"><a class="btn solid" href="demo/clear-air/">Try Clear Air Window</a><a class="btn" href="demo/campusslots/">Try CampusSlots</a></div></div>
+<nav class="rail" aria-label="The four projects"><a class="badge" href="#clear" style="--bg:#ffd23f;--fg:#0f2a1f;--l:30px" draggable="false"><i class="strap"></i><span class="card"><b>Clear Air Window</b><span>Winter Hacks 2026, team entry</span></span></a><a class="badge" href="#slots" style="--bg:#ff7a1a;--fg:#1d1450;--l:65px" draggable="false"><i class="strap"></i><span class="card"><b>CampusSlots</b><span>Swiggy Food for Thought 2.0, not submitted</span></span></a><a class="badge" href="#entity" style="--bg:#fff7e8;--fg:#1d1450;--l:42px" draggable="false"><i class="strap"></i><span class="card"><b>Entity resolution</b><span>Unstop ML Challenge</span></span></a><a class="badge" href="#prompts" style="--bg:#ff5d8f;--fg:#1d1450;--l:75px" draggable="false"><i class="strap"></i><span class="card"><b>Prompt engineering</b><span>SkillCraft internship tasks</span></span></a></nav>
+<p class="hint">Drag a badge to swing it. Click it to read about the project.</p>
+</header>
 <main>
-<section class="sec"><div class="container"><h2>Clear Air</h2><p class="lead">Which cricket ground has the cleanest air, and what hour should the team practise? Our team’s entry for Winter Hacks 2026 (WeMakeDevs × AWS Builder Center).</p><div class="cols"><div><ul class="rows"><li class="item"><b>How it works</b><div>A collector Lambda reads OpenAQ every 15 minutes into DynamoDB. An API Lambda runs the recommendation engine, and a React app shows the ground, the time window and how confident it is.</div></li><li class="item"><b>What is in the repo</b><div>React and TypeScript front end, Python Lambdas, an AWS SAM template and unit tests with stubbed services.</div></li><li class="item"><b>Demo</b><div>The hosted demo uses the bundled sample data, not live readings. It is decision support, not medical advice.</div></li></ul><div class="btns"><a class="btn" href="demo/clear-air/">Open demo</a><a class="btn" href="https://github.com/Kavin-JS/Hackathons-and-Events/tree/main/WinterHack-Amazon">Folder</a></div></div><div class="shots"><img src="clear-air-window.png" alt="Clear Air Window briefing screen on sample data" width="760" loading="lazy"></div></div></div></section>
-<section class="sec band"><div class="container"><h2>Campus Slots</h2><p class="lead">Order into a fixed drop slot, split the delivery fee, and one rider brings everything to the campus gate. I built it for Swiggy Food for Thought 2.0 and did not submit it.</p><div class="cols"><div><ul class="rows"><li class="item"><b>How it works</b><div>The delivery fee falls as more people join a slot. A Node.js backend with no dependencies keeps shared slots and demo orders.</div></li><li class="item"><b>Not real yet</b><div>Restaurants, prices, fees and joining students are sample data. No Swiggy connection, payment or login. The problem itself is still a hypothesis: survey results are not collected. This is a student concept, not a Swiggy service.</div></li><li class="item"><b>Demo</b><div>The hosted copy has no backend, so other students joining are simulated in your browser.</div></li></ul><div class="btns"><a class="btn" href="demo/campusslots/">Open demo</a><a class="btn" href="https://github.com/Kavin-JS/Hackathons-and-Events/tree/main/Swiggy-CampusSlots">Folder</a></div></div><div class="shots"><img src="campusslots.png" alt="CampusSlots menu for the 9:30 pm drop, on sample data" width="260" loading="lazy"></div></div></div></section>
-<section class="sec two"><div class="container"><h2>Also here</h2><ul class="rows"><li class="item"><b>AMLC26 entity resolution</b><div>Unstop ML Challenge: find records in three noisy business directories that describe the same company. Clean, block, then score pairs with a gradient-boosted classifier. The metric is macro F0.5. The competition data is not included, so there is no demo and I list no score. <br><a href="https://github.com/Kavin-JS/Hackathons-and-Events/tree/main/Amazon%20ML%20Challenge">Folder</a></div></li><li class="item"><b>SkillCraft tasks</b><div>Four prompt engineering tasks from my internship, as PDFs: better prompts, creativity, task automation and a simulated assistant. <br><a href="https://github.com/Kavin-JS/Hackathons-and-Events/tree/main/SkillCraftTechnology_PromptEngineering_Tasks">Folder</a></div></li></ul></div></section>
-<section class="sec"><div class="container"><h2>Run it</h2><pre># Clear Air Window
+<section class="clear" id="clear"><div class="wrap"><h2>Clear Air Window</h2>
+<p class="lead">Which cricket ground has the cleanest air, and what hour should the team practise? Our team’s entry for Winter Hacks 2026 (WeMakeDevs × AWS Builder Center).</p>
+<div class="row"><a class="btn solid" href="demo/clear-air/">Try Clear Air Window</a><a class="btn" href="https://github.com/Kavin-JS/Hackathons-and-Events/tree/main/WinterHack-Amazon">Open the folder</a></div>
+<img class="shot" src="shots/clear-air.png" width="1920" height="1200" loading="lazy" alt="Clear Air Window showing a recommended ground and practice hour">
+<ol class="pipe"><li><b>OpenAQ</b>Air quality readings</li><li><b>Collector</b>A Lambda reads them every 15 minutes</li><li><b>Dynamo&shy;DB</b>Readings are stored</li><li><b>API</b>A Lambda runs the recommendation engine</li><li><b>React</b>Shows the ground, the time window and the confidence</li></ol>
+<div class="cols"><div><h3>In the repository</h3><p>React and TypeScript front end, Python Lambdas, an AWS SAM template and unit tests with stubbed services.</p></div><div><h3>About the demo</h3><p>The hosted demo uses the bundled sample data, not live readings. It is decision support, not medical advice.</p></div></div></div></section>
+<section class="slots" id="slots"><div class="wrap split"><div><h2>CampusSlots</h2>
+<p class="lead">Order into a fixed drop slot, split the delivery fee, and one rider brings everything to the campus gate. I built it for Swiggy Food for Thought 2.0 and did not submit it.</p>
+<div class="row"><a class="btn solid" href="demo/campusslots/">Try CampusSlots</a><a class="btn" href="https://github.com/Kavin-JS/Hackathons-and-Events/tree/main/Swiggy-CampusSlots">Open the folder</a></div>
+<div class="fee"><label for="n">People in the slot: <span id="nv">3</span></label><input id="n" type="range" min="1" max="12" value="3">
+<div class="people" id="people" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<output id="share" for="n">₹20</output><p>delivery fee each. It uses the demo's own rule: a ₹60 trip split equally, never below ₹10. Both are assumptions, not Swiggy pricing.</p></div>
+<p style="margin-bottom:20px">The delivery fee falls as more people join a slot. A Node.js backend with no dependencies keeps shared slots and demo orders. The hosted copy has no backend, so other students joining are simulated in your browser.</p>
+<h3>Not real yet</h3><p>Restaurants, prices, fees and joining students are sample data. No Swiggy connection, payment or login. The problem itself is still a hypothesis: survey results are not collected. This is a student concept, not a Swiggy service.</p></div>
+<img class="phone" src="shots/campusslots.png" width="780" height="1688" loading="lazy" alt="The CampusSlots demo on a phone, showing the menu for a 9:30 pm slot"></div></section>
+<section class="entity" id="entity"><div class="wrap"><h2>AMLC26 entity resolution</h2>
+<p class="lead">Unstop ML Challenge: find records in three noisy business directories that describe the same company. Clean, block, then score pairs with a gradient-boosted classifier. The metric is macro F0.5.</p>
+<div class="row" id="stages"><button class="btn" data-s="0" aria-pressed="true">Raw records</button><button class="btn" data-s="1" aria-pressed="false">Clean</button><button class="btn" data-s="2" aria-pressed="false">Block</button><button class="btn" data-s="3" aria-pressed="false">Score</button></div>
+<ul class="recs" id="recs" aria-live="polite"><li><small>Directory A</small><b>Kaveri Traders Pvt. Ltd.</b><em></em></li><li><small>Directory B</small><b>KAVERI TRADERS (P) LIMITED</b><em></em></li><li><small>Directory C</small><b>Kaveri  Textiles</b><em></em></li><li><small>Directory C</small><b>Blue Hill Bakery</b><em></em></li></ul>
+<p style="margin-bottom:24px">This is an illustration with made-up records and hand-set results, not model output. The competition data is not included, so there is no demo and I list no score.</p>
+<a class="btn" href="https://github.com/Kavin-JS/Hackathons-and-Events/tree/main/Amazon%20ML%20Challenge">Open the folder</a></div></section>
+<section class="prompts" id="prompts"><div class="wrap"><h2>Prompt engineering</h2>
+<p class="lead">Four prompt engineering tasks from my internship, as PDFs: better prompts, creativity, task automation and a simulated assistant.</p>
+<ul class="sheets"><li><a href="https://github.com/Kavin-JS/Hackathons-and-Events/blob/main/SkillCraftTechnology_PromptEngineering_Tasks/SCT_PE_01.pdf"><b>1</b><span>Writing Better Prompts</span></a></li><li><a href="https://github.com/Kavin-JS/Hackathons-and-Events/blob/main/SkillCraftTechnology_PromptEngineering_Tasks/SCT_PE_02.pdf"><b>2</b><span>Prompting for Creativity</span></a></li><li><a href="https://github.com/Kavin-JS/Hackathons-and-Events/blob/main/SkillCraftTechnology_PromptEngineering_Tasks/SCT_PE_03.pdf"><b>3</b><span>Prompting for Task Automation</span></a></li><li><a href="https://github.com/Kavin-JS/Hackathons-and-Events/blob/main/SkillCraftTechnology_PromptEngineering_Tasks/SCT_PE_04.pdf"><b>4</b><span>Simulating an Assistant (Job Interview Preparation Assistant)</span></a></li></ul>
+<h3>Sample 1, before and after</h3><div class="row"><button class="btn" id="b0" aria-pressed="true">Vague prompt</button><button class="btn" id="b1" aria-pressed="false">Improved prompt</button></div>
+<p class="quote" id="quote" aria-live="polite">Explain artificial intelligence.</p>
+<p style="margin-top:28px"><a class="btn" href="https://github.com/Kavin-JS/Hackathons-and-Events/tree/main/SkillCraftTechnology_PromptEngineering_Tasks">Open the folder</a></p></div></section>
+<section class="run"><div class="wrap"><h2>Run it</h2><pre># Clear Air Window
 cd WinterHack-Amazon/frontend
 npm install
 npm run dev
@@ -78,6 +104,32 @@ node test.js
 cd "Amazon ML Challenge"
 bash run_cachyos.sh</pre></div></section>
 </main>
-<footer><div class="container"><p class="by">Kavin J S</p><div class="btns"><a class="btn" href="https://github.com/Kavin-JS/Hackathons-and-Events">Source on GitHub</a><a class="btn" href="https://kavinjs.me">Portfolio</a></div></div></footer>
-</body>
-</html>
+<footer><div class="wrap"><p>Kavin J S</p><div class="row"><a class="btn" href="https://github.com/Kavin-JS/Hackathons-and-Events">Source on GitHub</a><a class="btn" href="https://kavinjs.me">Portfolio</a><a class="btn" href="#top">Back to top</a></div></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+$('n').oninput=()=>{const n=+$('n').value;$('nv').textContent=n;$('share').value='₹'+Math.max(10,Math.ceil(60/n));[...$('people').children].forEach((e,i)=>e.className=i<n?'on':'')};
+
+const raw=['Kaveri Traders Pvt. Ltd.','KAVERI TRADERS (P) LIMITED','Kaveri  Textiles','Blue Hill Bakery'],clean=['kaveri traders private limited','kaveri traders private limited','kaveri textiles','blue hill bakery'];
+const tags=[['','','',''],['lower case, one form','lower case, one form','spaces tidied','lower case'],['block "kaveri"','block "kaveri"','block "kaveri"','its own block'],['same company','same company','different company','no pair to score']],look=[['','','',''],['','','',''],['a','a','a',''],['a','a','z','']];
+$('stages').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=+b.dataset.s;for(const x of $('stages').children)x.setAttribute('aria-pressed',x==b);
+ [...$('recs').children].forEach((li,i)=>{li.className=look[s][i];li.querySelector('b').textContent=s?clean[i]:raw[i];li.querySelector('em').textContent=tags[s][i]})};
+
+const q=['Explain artificial intelligence.','Explain artificial intelligence in 5 simple bullet points for a first-year engineering student. Include one real-life example and avoid overly technical terms.'];
+[0,1].forEach(i=>$('b'+i).onclick=()=>{$('quote').textContent=q[i];$('b0').setAttribute('aria-pressed',i==0);$('b1').setAttribute('aria-pressed',i==1)});
+
+// pendulum badges
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const B=[...document.querySelectorAll('.badge')].map((el,i)=>({el,a:still?0:(i%2?-.12:.12),v:0,held:false,moved:0}));
+let running=false;
+function tick(){let live=false;for(const b of B){if(!b.held){b.v+=-b.a*.006;b.v*=.985;b.a+=b.v}if(b.held||Math.abs(b.a)>.001||Math.abs(b.v)>.001)live=true;else b.a=0;b.el.style.transform=`rotate(${b.a}rad)`}running=live;if(live)requestAnimationFrame(tick)}
+function wake(){if(!running){running=true;requestAnimationFrame(tick)}}
+for(const b of B){let x0=0;
+ const angle=e=>{const r=b.el.parentNode.getBoundingClientRect(),cx=r.left+b.el.offsetLeft-b.el.parentNode.offsetLeft+b.el.offsetWidth/2,cy=b.el.getBoundingClientRect().top;return Math.max(-.7,Math.min(.7,-Math.atan2(e.clientX-cx,Math.max(60,e.clientY-cy))))};
+ b.el.onpointerdown=e=>{b.held=true;b.moved=0;x0=e.clientX;b.el.setPointerCapture(e.pointerId)};
+ b.el.onpointermove=e=>{if(!b.held){if(!still&&e.pointerType=='mouse'){b.v+=Math.max(-.004,Math.min(.004,-e.movementX*.0004));wake()}return}b.moved=Math.max(b.moved,Math.abs(e.clientX-x0));const a=angle(e);b.v=a-b.a;b.a=a;wake()};
+ b.el.onpointerup=b.el.onpointercancel=()=>{b.held=false;if(still){b.a=0;b.v=0}b.v=Math.max(-.08,Math.min(.08,b.v));wake()};
+ b.el.onclick=e=>{if(b.moved>8)e.preventDefault()};
+}
+if(!still)wake();
+</script>
+</body></html>
